@@ -8,10 +8,11 @@
   --color-primary: #0F2A4A;
   --color-primary-hover: #173B66;
   --color-navy-deep: #081A30;
-  --color-gold: #C99A2E;
-  --color-gold-hover: #B58822;
-  --color-gold-soft: #FFEFD5;
-  --color-gold-text: #7A5809;
+  --color-gold: #D4A536;
+  --color-gold-hover: #BF9128;
+  --color-gold-soft: #FFF4D6;
+  --color-gold-text: #5C4000;
+  --color-gold-on-dark: #F2C95E;
   --color-crimson: #9B2226;
   --color-crimson-hover: #7E1B1E;
   --color-crimson-soft: #FEECEE;
@@ -59,6 +60,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -67,7 +70,15 @@ body {
   color: var(--color-text);
   background: var(--color-surface);
   line-height: 1.6;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.stats-grid > * {
+  min-width: 0;
 }
 
 img {
@@ -218,10 +229,11 @@ ul {
 
 .btn-gold {
   background: var(--color-gold);
-  color: var(--color-primary);
+  color: var(--color-navy-deep);
 }
 .btn-gold:hover {
   background: var(--color-gold-hover);
+  color: var(--color-navy-deep);
 }
 
 .btn-crimson {
@@ -277,10 +289,9 @@ ul {
   top: 0;
   z-index: 1000;
   height: var(--header-height);
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(8px);
+  background: #FFFFFF;
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 2px 10px rgba(15, 42, 74, 0.04);
+  box-shadow: 0 2px 12px rgba(15, 42, 74, 0.07);
 }
 
 .header-inner {
@@ -507,7 +518,7 @@ ul {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(8, 26, 48, 0.88) 0%, rgba(15, 42, 74, 0.68) 52%, rgba(8, 26, 48, 0.35) 100%);
+  background: linear-gradient(90deg, rgba(8, 26, 48, 0.72) 0%, rgba(15, 42, 74, 0.38) 54%, rgba(8, 26, 48, 0.14) 100%);
 }
 
 .hero-content {
@@ -525,11 +536,13 @@ ul {
   font-weight: 700;
   line-height: 1.16;
   margin: 0 0 0.9rem;
+  text-shadow: 0 2px 12px rgba(8, 26, 48, 0.55);
 }
 .hero-content p {
   font-size: clamp(1rem, 1.8vw, 1.15rem);
-  color: var(--color-text-light);
+  color: #F4F7FC;
   margin-bottom: 1.6rem;
+  text-shadow: 0 1px 8px rgba(8, 26, 48, 0.65);
 }
 .hero-ctas {
   display: flex;
@@ -1085,10 +1098,12 @@ ul {
 
 /* ---------- Contact Page ---------- */
 .email-nowrap {
+  display: inline-block;
+  max-width: 100%;
   white-space: nowrap;
   font-weight: 600;
   color: var(--color-primary);
-  font-size: 0.88rem;
+  font-size: clamp(0.76rem, 2.8vw, 0.88rem);
 }
 .copy-btn {
   margin-top: 0.6rem;
@@ -1150,7 +1165,10 @@ ul {
   box-shadow: var(--shadow-sm);
 }
 .tab-switcher {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
   background: var(--color-surface-soft);
   padding: 0.25rem;
   border-radius: var(--radius-sm);
@@ -1337,17 +1355,19 @@ ul {
   transition: color var(--ease);
 }
 .footer-links a:hover {
-  color: var(--color-gold);
+  color: var(--color-gold-on-dark);
 }
 .footer-contact li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   margin-bottom: 0.7rem;
   font-size: 0.9rem;
+  min-width: 0;
 }
 .footer-contact a:hover {
-  color: var(--color-gold);
+  color: var(--color-gold-on-dark);
   text-decoration: underline;
 }
 .footer-copy-inline {
@@ -1366,21 +1386,26 @@ ul {
   border-color: var(--color-gold);
 }
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-block: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-block: 1.25rem 4.25rem;
   text-align: center;
   font-size: 0.84rem;
-  color: #D5DFEE;
+  color: #E2EAF5;
+}
+@media (min-width: 768px) {
+  .footer-bottom {
+    padding-bottom: 1.5rem;
+  }
 }
 
 /* ---------- Back to Top (HIDDEN at 0% scroll!) ---------- */
 .back-to-top {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: 1rem;
+  bottom: 1rem;
   z-index: 900;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 2px solid #fff;
   background: var(--color-primary);

@@ -307,6 +307,32 @@ function initContactTabsAndForms() {
     if (err) err.classList.toggle('visible', show);
   };
 
+  const validateField = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return true;
+    const val = el.value ? el.value.trim() : '';
+    let isValid = true;
+    if (id === 'fullName') isValid = val.length >= 2;
+    if (id === 'email') isValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if (id === 'phone') {
+      const digits = val.replace(/\D/g, '');
+      isValid = /^[0-9+\-\s()]+$/.test(val) && digits.length >= 7 && digits.length <= 15;
+    }
+    if (id === 'message') isValid = val.length >= 10;
+    if (id === 'humanCheck') isValid = el.checked;
+    showError(id, !isValid);
+    return isValid;
+  };
+
+  ['fullName', 'email', 'phone', 'message'].forEach((id) => {
+    const el = document.getElementById(id);
+    el?.addEventListener('blur', () => validateField(id));
+    el?.addEventListener('input', () => {
+      if (el.classList.contains('invalid')) validateField(id);
+    });
+  });
+  document.getElementById('humanCheck')?.addEventListener('change', () => validateField('humanCheck'));
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     alertBox.className = 'form-alert';
@@ -318,24 +344,8 @@ function initContactTabsAndForms() {
       return;
     }
 
-    const name = document.getElementById('fullName').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const message = document.getElementById('message').value.trim();
-    const humanCheck = document.getElementById('humanCheck');
-
-    let valid = true;
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const phoneOk = /^[0-9+\-\s()]{7,16}$/.test(phone);
-
-    showError('fullName', !name); if (!name) valid = false;
-    showError('email', !emailOk); if (!emailOk) valid = false;
-    showError('phone', !phoneOk); if (!phoneOk) valid = false;
-    showError('message', message.length < 10); if (message.length < 10) valid = false;
-    if (humanCheck) {
-      showError('humanCheck', !humanCheck.checked);
-      if (!humanCheck.checked) valid = false;
-    }
+    const checks = ['fullName', 'email', 'phone', 'message', 'humanCheck'].map(validateField);
+    const valid = checks.every(Boolean);
 
     if (!valid) {
       alertBox.className = 'form-alert error';
