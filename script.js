@@ -42,6 +42,10 @@ function initMobileMenu() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
   });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1080 && drawer.classList.contains('open')) setOpen(false);
+  });
 }
 
 /* ---------- 2. Back-to-Top (only visible after scrolling) ---------- */
@@ -102,12 +106,22 @@ function initHeroSlider() {
 
   const goTo = (index) => {
     current = (index + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    slides.forEach((s, i) => {
+      const isActive = i === current;
+      s.classList.toggle('active', isActive);
+      s.setAttribute('aria-hidden', String(!isActive));
+      if (isActive) {
+        s.removeAttribute('inert');
+      } else {
+        s.setAttribute('inert', '');
+      }
+    });
     dots.forEach((d, i) => {
       d.classList.toggle('active', i === current);
       d.setAttribute('aria-current', i === current ? 'true' : 'false');
     });
   };
+  goTo(0);
 
   const restart = () => {
     if (timer) clearInterval(timer);
@@ -162,21 +176,30 @@ function initGalleryLightbox() {
   const prevBtn = document.getElementById('lightboxPrev');
   const nextBtn = document.getElementById('lightboxNext');
 
-  const triggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
-  if (!triggers.length) return;
+  const allTriggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+  if (!allTriggers.length) return;
 
+  let activeList = [];
   let current = 0;
 
+  const getVisibleTriggers = () => {
+    return allTriggers.filter((btn) => {
+      const card = btn.closest('.media-card');
+      return !card || !card.classList.contains('hidden');
+    });
+  };
+
   const showImage = (index) => {
-    current = (index + triggers.length) % triggers.length;
-    const item = triggers[current];
+    if (!activeList.length) return;
+    current = (index + activeList.length) % activeList.length;
+    const item = activeList[current];
     const src = item.getAttribute('data-lightbox-src');
     const caption = item.getAttribute('data-lightbox-title') || 'School Photo';
 
     stage.classList.add('loading');
     imgEl.alt = caption;
     titleEl.textContent = caption;
-    counterEl.textContent = `${current + 1} / ${triggers.length}`;
+    counterEl.textContent = `${current + 1} / ${activeList.length}`;
 
     const loader = new Image();
     loader.onload = () => {
@@ -189,8 +212,10 @@ function initGalleryLightbox() {
     loader.src = src;
   };
 
-  const open = (index) => {
-    showImage(index);
+  const open = (clickedBtn) => {
+    activeList = getVisibleTriggers();
+    const startIdx = Math.max(0, activeList.indexOf(clickedBtn));
+    showImage(startIdx);
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
     closeBtn?.focus();
@@ -201,13 +226,19 @@ function initGalleryLightbox() {
     document.body.style.overflow = '';
   };
 
-  triggers.forEach((btn, idx) => {
-    btn.addEventListener('click', () => open(idx));
+  allTriggers.forEach((btn) => {
+    btn.addEventListener('click', () => open(btn));
   });
 
   closeBtn?.addEventListener('click', close);
-  prevBtn?.addEventListener('click', () => showImage(current - 1));
-  nextBtn?.addEventListener('click', () => showImage(current + 1));
+  prevBtn?.addEventListener('click', () => {
+    if (!lightbox.classList.contains('open')) return;
+    showImage(current - 1);
+  });
+  nextBtn?.addEventListener('click', () => {
+    if (!lightbox.classList.contains('open')) return;
+    showImage(current + 1);
+  });
 
   lightbox.addEventListener('click', (e) => {
     if (e.target === lightbox) close();
@@ -228,6 +259,19 @@ function initContactTabsAndForms() {
   const subtitle = document.getElementById('formSubtitle');
   const formType = document.getElementById('formType');
   const subjectSelect = document.getElementById('subject');
+  const form = document.getElementById('contactForm');
+  const alertBox = document.getElementById('formAlert');
+  const submitBtn = document.getElementById('submitBtn');
+  let activeSubmitLabel = 'Send Message';
+
+  const clearValidation = () => {
+    if (alertBox) {
+      alertBox.className = 'form-alert';
+      alertBox.textContent = '';
+    }
+    form?.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+    form?.querySelectorAll('.field-error.visible').forEach((el) => el.classList.remove('visible'));
+  };
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -236,25 +280,25 @@ function initContactTabsAndForms() {
         t.classList.toggle('active', t === tab);
         t.setAttribute('aria-selected', String(t === tab));
       });
+      clearValidation();
       if (mode === 'complain') {
+        activeSubmitLabel = 'Submit Feedback';
         if (heading) heading.textContent = 'Complain / Feedback';
         if (subtitle) subtitle.textContent = 'Share your concern or suggestion directly with the school management.';
         if (formType) formType.value = 'Complain / Feedback';
         if (subjectSelect) subjectSelect.value = 'Feedback / Suggestion';
       } else {
+        activeSubmitLabel = 'Send Message';
         if (heading) heading.textContent = 'Contact Us — Send a Message';
         if (subtitle) subtitle.textContent = 'Have a question about admissions, academics, or campus visits? Send us a message.';
         if (formType) formType.value = 'Contact Us';
         if (subjectSelect) subjectSelect.value = 'General Inquiry';
       }
+      if (submitBtn) submitBtn.textContent = activeSubmitLabel;
     });
   });
 
-  const form = document.getElementById('contactForm');
   if (!form) return;
-
-  const alertBox = document.getElementById('formAlert');
-  const submitBtn = document.getElementById('submitBtn');
 
   const showError = (id, show) => {
     const input = document.getElementById(id);
@@ -329,7 +373,7 @@ function initContactTabsAndForms() {
       alertBox.textContent = 'Could not send your message right now. Please call 044 2671 2406 or copy donboscomatric@yahoo.com.';
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Send Message';
+      submitBtn.textContent = activeSubmitLabel;
     }
   });
 }

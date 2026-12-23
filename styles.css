@@ -517,11 +517,14 @@ ul {
   color: #fff;
   padding-block: 3.5rem 6rem;
 }
-.hero-content h1 {
+.hero-content h1,
+.hero-content .hero-title {
+  font-family: var(--font-display);
   color: #fff;
   font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 700;
   line-height: 1.16;
-  margin-bottom: 0.9rem;
+  margin: 0 0 0.9rem;
 }
 .hero-content p {
   font-size: clamp(1rem, 1.8vw, 1.15rem);
