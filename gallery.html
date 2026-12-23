@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery &amp; News | Don Bosco Matric. Hr. Sec. School, Peravallur</title>
+  <meta name="description" content="Browse photo albums and the latest school news and announcements from Don Bosco Matric. Hr. Sec. School, Peravallur, Chennai.">
+  <meta name="theme-color" content="#0F2A4A">
+  <link rel="icon" type="image/jpeg" href="assets/images/don-bosco-crest.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Don Bosco Peravallur Home">
+        <img src="assets/images/don-bosco-crest.jpg" alt="Don Bosco Peravallur Crest" width="44" height="44">
+        <span class="brand-name">Don Bosco Peravallur</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="facilities.html" class="nav-link">Facilities</a>
+        <a href="gallery.html" class="nav-link active" aria-current="page">Gallery &amp; News</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://donboscoperavallur.com/site/userlogin" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Student Login</a>
+        <a href="https://donboscoperavallur.com/site/login" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Teacher Login</a>
+        <a href="https://donboscoperavallur.com/online_admission" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-sm">Online Admission</a>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <div class="mobile-drawer-panel">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="gallery.html" class="active" aria-current="page">Gallery &amp; News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-actions">
+        <a href="https://donboscoperavallur.com/site/userlogin" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Student Login</a>
+        <a href="https://donboscoperavallur.com/site/login" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Teacher Login</a>
+        <a href="https://donboscoperavallur.com/online_admission" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Online Admission</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Gallery &amp; News</span>
+        </nav>
+        <h1>Gallery &amp; News</h1>
+        <p>Moments from campus life, celebrations, and the latest school announcements.</p>
+      </div>
+    </section>
+
+    <!-- Photo Albums Grid (with Working Lightbox) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Campus Memories</span>
+          <h2>Photo Albums</h2>
+          <p>Click any album card below to open the fullscreen lightbox viewer (close with X, backdrop click, or Esc).</p>
+        </div>
+
+        <div class="filter-bar" data-filter-group="gallery" role="group" aria-label="Filter photo albums">
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-filter="celebrations" aria-pressed="false">Celebrations</button>
+          <button type="button" class="filter-pill" data-filter="sports" aria-pressed="false">Sports</button>
+          <button type="button" class="filter-pill" data-filter="campus" aria-pressed="false">Campus Events</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card media-card" data-filter-item="gallery" data-category="sports">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-sports-day.jpg" data-lightbox-title="Sports Day – 2026">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-sports-day.jpg" alt="Sports Day 2026 at Don Bosco Peravallur" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">July 2026</span>
+                <h3>Sports Day – 2026</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="card media-card" data-filter-item="gallery" data-category="celebrations">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-teachers-day.jpg" data-lightbox-title="Teachers’ Day – 2026">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-teachers-day.jpg" alt="Teachers Day 2026 celebration" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">September 2026</span>
+                <h3>Teachers’ Day – 2026</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="card media-card" data-filter-item="gallery" data-category="celebrations">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-pongal.jpg" data-lightbox-title="Pongal Celebration – 2026">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-pongal.jpg" alt="Pongal Celebration 2026" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">January 2026</span>
+                <h3>Pongal Celebration – 2026</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="card media-card" data-filter-item="gallery" data-category="celebrations">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-christmas.jpg" data-lightbox-title="Christmas Day Celebration – 2025">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-christmas.jpg" alt="Christmas Day Celebration 2025" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">December 2025</span>
+                <h3>Christmas Day Celebration – 2025</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="card media-card" data-filter-item="gallery" data-category="campus">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-farewell.jpg" data-lightbox-title="Farewell & Don Bosco Feast – 2026">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-farewell.jpg" alt="Farewell and Don Bosco Feast 2026" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">2026</span>
+                <h3>Farewell &amp; Don Bosco Feast – 2026</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="card media-card" data-filter-item="gallery" data-category="celebrations">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-childrens-day.jpg" data-lightbox-title="Children’s Day Celebration – 2025">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-childrens-day.jpg" alt="Childrens Day Celebration 2025" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">November 2025</span>
+                <h3>Children’s Day Celebration – 2025</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="card media-card" data-filter-item="gallery" data-category="campus">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-investiture.jpg" data-lightbox-title="Investiture Ceremony – 2026">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-investiture.jpg" alt="Investiture Ceremony 2026" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">June 2026</span>
+                <h3>Investiture Ceremony – 2026</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="card media-card" data-filter-item="gallery" data-category="campus">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-mega-expo.jpg" data-lightbox-title="Mega Expo – 2025">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-mega-expo.jpg" alt="Mega Expo 2025 exhibition" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">October 2025</span>
+                <h3>Mega Expo – 2025</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="card media-card" data-filter-item="gallery" data-category="celebrations campus">
+            <button type="button" class="album-trigger" data-lightbox-src="assets/images/real-gallery-parents-day.jpg" data-lightbox-title="Parents’ Day Celebration – 2025">
+              <div class="media-thumb">
+                <img src="assets/images/real-gallery-parents-day.jpg" alt="Parents Day Celebration 2025" loading="lazy">
+                <span class="photo-count-badge">Album</span>
+              </div>
+              <div class="media-card-body">
+                <span class="album-date">2025</span>
+                <h3>Parents’ Day Celebration – 2025</h3>
+                <span class="text-link mt-1">View Photo &rarr;</span>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- News & Announcements Section -->
+    <section class="section section-soft" id="news">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">School Updates</span>
+          <h2>News &amp; Announcements</h2>
+          <p>Latest academic circulars, events, and admission notices.</p>
+        </div>
+
+        <div class="grid-2" style="gap:1.5rem; align-items:stretch;">
+          <article class="card news-card">
+            <div class="news-meta">
+              <span class="badge badge-crimson">Admission</span>
+              <span class="badge badge-navy">Dec 2026</span>
+            </div>
+            <h3>Admissions Open for Academic Year 2027–28 (LKG to Class IX &amp; XI)</h3>
+            <p>Online application forms and admission details are available at the school office and on our official online admission portal.</p>
+            <a href="https://donboscoperavallur.com/online_admission" target="_blank" rel="noopener noreferrer" class="text-link">Apply Online &rarr;</a>
+          </article>
+
+          <article class="card news-card">
+            <div class="news-meta">
+              <span class="badge badge-gold">Event</span>
+              <span class="badge badge-navy">Dec 2026</span>
+            </div>
+            <h3>Annual Science &amp; Innovation Exhibition Highlights</h3>
+            <p>Over 45 student teams presented working models in renewable energy, robotics, and sustainable urban farming to parents and educators.</p>
+            <a href="facilities.html#campus-facilities" class="text-link">Explore Labs &rarr;</a>
+          </article>
+
+          <article class="card news-card">
+            <div class="news-meta">
+              <span class="badge badge-navy">Circular</span>
+              <span class="badge badge-navy">Nov 2026</span>
+            </div>
+            <h3>Term II Assessment Timetable &amp; Parent Consultation</h3>
+            <p>Detailed subject-wise examination dates for Classes I to XII and parent-teacher consultation slots are published on the Student Portal.</p>
+            <a href="https://donboscoperavallur.com/site/userlogin" target="_blank" rel="noopener noreferrer" class="text-link">Student Login &rarr;</a>
+          </article>
+
+          <article class="card news-card">
+            <div class="news-meta">
+              <span class="badge badge-gold">Achievement</span>
+              <span class="badge badge-navy">Nov 2026</span>
+            </div>
+            <h3>Zonal Athletics &amp; Inter-School Quiz Honours</h3>
+            <p>Our senior relay squad and quiz team earned top district medals at the Chennai North Zonal Meet held earlier this term.</p>
+            <a href="about.html" class="text-link">About Our School &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container cta-inner">
+        <div>
+          <h2>Stay updated with school events</h2>
+          <p>Reach out to our office for campus enquiries or begin your child’s admission application online.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-outline-light">Contact Us</a>
+          <a href="https://donboscoperavallur.com/online_admission" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Online Admission</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Working Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+      <div class="lightbox-stage">
+        <div class="lightbox-spinner" aria-hidden="true"></div>
+        <img id="lightboxImg" src="" alt="">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-caption">
+        <span id="lightboxTitle">Photo</span>
+        <span id="lightboxCounter" style="color:#C99A2E; font-weight:700;">1 / 9</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/images/don-bosco-crest.jpg" alt="Don Bosco Crest" width="42" height="42">
+            <strong>Don Bosco Matric. Hr. Sec. School</strong>
+          </div>
+          <p class="mb-0">No. 6, Paper Mills Road, Peravallur,<br>Chennai – 600082, Tamil Nadu, India</p>
+        </div>
+
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="gallery.html">Gallery &amp; News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Contact Info</h3>
+          <ul class="footer-contact">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C99A2E" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+914426712406">044 2671 2406</a>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C99A2E" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:donboscomatric@yahoo.com" style="white-space: nowrap;">donboscomatric@yahoo.com</a>
+              <button type="button" class="footer-copy-inline" data-copy-email="donboscomatric@yahoo.com" aria-label="Copy email address">Copy</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Don Bosco Matric. Hr. Sec. School, Peravallur. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

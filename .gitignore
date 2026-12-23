@@ -1,0 +1,5 @@
+_stitch_export/
+*.zip
+*.pdf
+.DS_Store
+Thumbs.db
